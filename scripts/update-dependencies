@@ -15,10 +15,8 @@ require-command() {
 update-tools() {
 	pushd "$_project_root"
 
-	require-command asdf
-
-	asdf install golang latest:1.27
-	asdf set golang latest:1.27
+	mise upgrade --bump --pin \
+		golang@1.27
 
 	popd
 }
